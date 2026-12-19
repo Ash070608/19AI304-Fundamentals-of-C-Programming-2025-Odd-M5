@@ -39,7 +39,47 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+void swapValue(int a, int b)
+{
+    int temp;
+    temp = a;
+    a = b;
+    b = temp;
+    printf("Inside swapValue: a = %d, b = %d\n", a, b);
+}
+
+void swapReference(int *a, int *b)
+{
+    int temp;
+    temp = *a;
+    *a = *b;
+    *b = temp;
+    printf("Inside swapReference: a = %d, b = %d\n", *a, *b);
+}
+
+int main()
+{
+    int x, y;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &x, &y);
+
+    swapValue(x, y);
+    printf("After call by value: x = %d, y = %d\n", x, y);
+
+    swapReference(&x, &y);
+    printf("After call by reference: x = %d, y = %d", x, y);
+
+    return 0;
+}
 # Output:
+Enter two numbers: 10 20
+Inside swapValue: a = 20, b = 10
+After call by value: x = 10, y = 20
+Inside swapReference: a = 20, b = 10
+After call by reference: x = 20, y = 10
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +117,42 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+int fib(int n)
+{
+    if (n == 0)
+    {
+        return 0;
+    }
+    else if (n == 1)
+    {
+        return 1;
+    }
+    else
+    {
+        return fib(n - 1) + fib(n - 2);
+    }
+}
+
+int main()
+{
+    int n, i;
+
+    printf("Enter the number of terms: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci series: ");
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", fib(i));
+    }
+
+    return 0;
+}
 # Output:
+Enter the number of terms: 8
+Fibonacci series: 0 1 1 2 3 5 8 13
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +194,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+void printSeries(int low, int high)
+{
+    if (low > high)
+    {
+        return;
+    }
+    printf("%d ", low);
+    printSeries(low + 2, high);
+}
+
+int main()
+{
+    int low, high;
+
+    printf("Enter lower limit and upper limit: ");
+    scanf("%d %d", &low, &high);
+
+    printf("Series: ");
+    printSeries(low, high);
+
+    return 0;
+}
 # Output:
+Enter lower limit and upper limit: 3 15
+Series: 3 5 7 9 11 13 15
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +262,42 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, i, sum = 0;
+    int *p;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    p = (int *)calloc(n, sizeof(int));
+
+    if (p == NULL)
+    {
+        printf("Memory not allocated");
+        return 0;
+    }
+
+    printf("Enter the elements: ");
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &p[i]);
+        sum = sum + p[i];
+    }
+
+    printf("Sum = %d", sum);
+
+    free(p);
+
+    return 0;
+}
 # Output:
+Enter the number of elements: 5
+Enter the elements: 10 20 30 40 50
+Sum = 150
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +333,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+void display(int a[], int n)
+{
+    int i;
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", a[i]);
+    }
+}
+
+int main()
+{
+    int a[50], n, i;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter the elements: ");
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+
+    printf("Array elements: ");
+    display(a, n);
+
+    return 0;
+}
 # Output:
+Enter the number of elements: 5
+Enter the elements: 12 7 25 3 18
+Array elements: 12 7 25 3 18
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
